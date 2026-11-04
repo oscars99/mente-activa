@@ -25,9 +25,9 @@ GitHub takes a minute or two to update the site after a deploy.
 ## What's in Phase 1
 
 - **Onboarding:** name, age range, text size.
-- **Daily session ("Entrenamiento de hoy"):** 2 exercises (~4 min each), rotated so the least recently played come first.
+- **Daily session ("Entrenamiento de hoy"):** 4 exercises (~4 min each, about 15 min a day), rotated so the least recently played come first.
 - **Exercises:** `Parejas` (visual), `Secuencia` (Corsi blocks / spatial), `Números` (digit span + chunking),
-  `Lista de compras` (word recall by recognition + story method).
+  `Lista de compras` (word recall by recognition + story method), `Caras y nombres` (face-name association).
 - **Adaptive levels:** 3 correct rounds in a row → level up; 1 miss → level down (min 1). Optional practice round.
 - **Progress ("Mi progreso"):** streak, monthly calendar, plain-language weekly summary, personal bests, one chart per exercise.
 - **Settings ("Ajustes"):** name, text size (20/23/26 px base), sounds, read-aloud, optional time limit, backup/restore file, reset.

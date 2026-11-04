@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dealPeople } from '../exercises/Caras';
 import { chunkDigits } from '../exercises/chunk';
 import { nextLevel } from './levels';
 import { planForDay } from './plan';
@@ -91,14 +92,24 @@ describe('planForDay', () => {
     const data = defaultData();
     data.results = [result('2026-10-24', 'parejas'), result('2026-10-23', 'secuencia')];
     const plan = planForDay(data, '2026-10-25');
-    expect(plan.exercises).toHaveLength(2);
-    expect(plan.exercises.sort()).toEqual(['lista', 'numeros']);
+    expect(plan.exercises).toHaveLength(4);
+    expect(plan.exercises.sort()).toEqual(['caras', 'lista', 'numeros', 'secuencia']);
   });
 
   it('reuses a saved plan for the same day', () => {
     const data = defaultData();
-    data.plan = { date: '2026-10-25', exercises: ['parejas', 'lista'], done: ['parejas'] };
+    data.plan = { date: '2026-10-25', exercises: ['parejas', 'lista', 'numeros', 'caras'], done: ['parejas'] };
     expect(planForDay(data, '2026-10-25')).toBe(data.plan);
+  });
+
+  it('tops up a 2-exercise plan saved today, keeping what is done', () => {
+    const data = defaultData();
+    data.plan = { date: '2026-10-25', exercises: ['parejas', 'lista'], done: ['parejas', 'lista'] };
+    const plan = planForDay(data, '2026-10-25');
+    expect(plan.exercises).toHaveLength(4);
+    expect(plan.exercises.slice(0, 2)).toEqual(['parejas', 'lista']);
+    expect(new Set(plan.exercises).size).toBe(4);
+    expect(plan.done).toEqual(['parejas', 'lista']);
   });
 });
 
@@ -117,8 +128,48 @@ describe('parseBackup', () => {
     expect(data.results).toHaveLength(1);
   });
 
+  it('keeps everything from a save made before Caras y nombres existed', () => {
+    const old = JSON.stringify({
+      version: 1,
+      profile: { name: 'Ana', ageRange: '60', createdAt: '2026-10-25T10:00:00.000Z' },
+      settings: { textSize: 'muy-grande', sound: false, voice: true, timer: false },
+      levels: {
+        parejas: { level: 4, streak: 1 },
+        secuencia: { level: 3, streak: 0 },
+        numeros: { level: 5, streak: 2 },
+        lista: { level: 2, streak: 0 },
+      },
+      results: [result('2026-10-24', 'numeros', 6), result('2026-10-25', 'lista', 3)],
+      plan: { date: '2026-10-25', exercises: ['parejas', 'lista'], done: ['lista'] },
+    });
+    const data = parseBackup(old)!;
+    expect(data.profile?.name).toBe('Ana');
+    expect(data.settings.textSize).toBe('muy-grande');
+    expect(data.levels.parejas).toEqual({ level: 4, streak: 1 });
+    expect(data.levels.numeros).toEqual({ level: 5, streak: 2 });
+    expect(data.levels.caras).toEqual({ level: 1, streak: 0 });
+    expect(data.results).toHaveLength(2);
+    expect(currentStreak(data.results, '2026-10-25')).toBe(2);
+  });
+
   it('rejects files that are not backups', () => {
     expect(parseBackup('hola')).toBeNull();
     expect(parseBackup('{"version":2}')).toBeNull();
+  });
+});
+
+describe('dealPeople', () => {
+  it('gives each face its own name and always offers the right one', () => {
+    for (let run = 0; run < 50; run++) {
+      const { people, questions } = dealPeople(8);
+      expect(new Set(people.map((p) => p.name)).size).toBe(8);
+      expect(new Set(people.map((p) => p.emoji)).size).toBe(8);
+      expect(questions).toHaveLength(8);
+      for (const { person, options } of questions) {
+        expect(options).toHaveLength(4);
+        expect(new Set(options).size).toBe(4);
+        expect(options).toContain(person.name);
+      }
+    }
   });
 });

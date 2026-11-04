@@ -28,7 +28,7 @@
   "onboarding": {
     "step": "Paso {{n}} de {{total}}",
     "welcomeTitle": "¡Te damos la bienvenida a Mente Activa!",
-    "welcomeBody": "Aquí vas a hacer ejercicios cortos y amables para entrenar la memoria. Solo necesitas unos 8 minutos al día. No hay apuro: cada ejercicio te espera.",
+    "welcomeBody": "Aquí vas a hacer ejercicios cortos y amables para entrenar la memoria. Solo necesitas unos 15 minutos al día. No hay apuro: cada ejercicio te espera.",
     "nameQuestion": "¿Cómo te llamas?",
     "nameHelp": "Lo usamos solo para saludarte.",
     "namePlaceholder": "Tu nombre",
@@ -47,7 +47,7 @@
     "hello": "¡Hola, {{name}}!",
     "helloNoName": "¡Hola!",
     "todayTitle": "Entrenamiento de hoy",
-    "todayInfo": "2 ejercicios, unos 8 minutos en total",
+    "todayInfo": "4 ejercicios, unos 15 minutos en total",
     "start": "Empezar",
     "resume": "Seguir con el entrenamiento",
     "doneTitle": "¡Terminaste por hoy!",
@@ -127,7 +127,7 @@
     "voice": "Leer en voz alta",
     "voiceHelp": "Muestra un botón «Escuchar» para oír las instrucciones.",
     "timer": "Con límite de tiempo",
-    "timerHelp": "Apagado: cada ejercicio te espera todo lo que necesites. Encendido: los números y las listas se ocultan solos después de un rato.",
+    "timerHelp": "Apagado: cada ejercicio te espera todo lo que necesites. Encendido: los números, las listas y las caras se ocultan solos después de un rato.",
     "on": "Sí",
     "off": "No",
     "backupTitle": "Copia de seguridad",
@@ -241,6 +241,20 @@
         "chocolate": "chocolate",
         "pimientos": "pimientos"
       }
+    },
+    "caras": {
+      "name": "Caras y nombres",
+      "short": "Recuerda cómo se llama cada persona",
+      "howTo": "Mira las caras y sus nombres. Después verás cada cara, una por una. Toca el nombre que le corresponde.",
+      "technique": "Busca un detalle de la cara y únelo al nombre. Repite en voz baja, por ejemplo: «Rosa, la del pelo blanco». Si conoces a alguien con ese nombre, imagina que se parecen.",
+      "study": "Memoriza estas personas",
+      "ready": "Ya las memoricé",
+      "whoIs": "¿Cómo se llama?",
+      "progress": "Persona {{n}} de {{total}}",
+      "timeLeft": "Se oculta pronto",
+      "unit_one": "{{count}} persona",
+      "unit_other": "{{count}} personas",
+      "reveal": "Para recordar: {{people}}."
     }
   }
 }

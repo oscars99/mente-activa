@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-export type ExerciseId = 'parejas' | 'secuencia' | 'numeros' | 'lista';
-export const EXERCISE_IDS: ExerciseId[] = ['parejas', 'secuencia', 'numeros', 'lista'];
+export type ExerciseId = 'parejas' | 'secuencia' | 'numeros' | 'lista' | 'caras';
+export const EXERCISE_IDS: ExerciseId[] = ['parejas', 'secuencia', 'numeros', 'lista', 'caras'];
 
 export type TextSize = 'normal' | 'grande' | 'muy-grande';
 
@@ -37,7 +37,7 @@ export interface SessionResult {
   accuracy: number;
   startLevel: number;
   endLevel: number;
-  /** Largest amount remembered in a successful round (pairs, squares, digits, items). 0 if none. */
+  /** Largest amount remembered in a successful round (pairs, squares, digits, items, people). 0 if none. */
   best: number;
   durationSec: number;
 }

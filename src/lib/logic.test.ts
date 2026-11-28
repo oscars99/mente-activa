@@ -6,6 +6,8 @@ import { planForDay } from './plan';
 import { currentStreak, dailySeries, weeklySummary } from './stats';
 import { defaultData, parseBackup } from './storage';
 import type { ExerciseId, SessionResult } from './types';
+import en from '../locales/en.json';
+import es from '../locales/es.json';
 
 function result(date: string, exercise: ExerciseId = 'numeros', best = 4): SessionResult {
   return {
@@ -159,9 +161,12 @@ describe('parseBackup', () => {
 });
 
 describe('dealPeople', () => {
-  it('gives each face its own name and always offers the right one', () => {
+  it.each([
+    ['es', es.exercises.caras],
+    ['en', en.exercises.caras],
+  ])('gives each face its own name and always offers the right one (%s)', (_, names) => {
     for (let run = 0; run < 50; run++) {
-      const { people, questions } = dealPeople(8);
+      const { people, questions } = dealPeople(8, names);
       expect(new Set(people.map((p) => p.name)).size).toBe(8);
       expect(new Set(people.map((p) => p.emoji)).size).toBe(8);
       expect(questions).toHaveLength(8);
@@ -170,6 +175,29 @@ describe('dealPeople', () => {
         expect(new Set(options).size).toBe(4);
         expect(options).toContain(person.name);
       }
+    }
+  });
+});
+
+describe('locales', () => {
+  /** Every key path in a locale, with array lengths, e.g. "runner.good[4]". */
+  function shape(value: unknown, path = ''): string[] {
+    if (Array.isArray(value)) return [`${path}[${value.length}]`];
+    if (value && typeof value === 'object') {
+      return Object.entries(value).flatMap(([k, v]) => shape(v, path ? `${path}.${k}` : k));
+    }
+    return [path];
+  }
+
+  it('English has exactly the same keys as Spanish', () => {
+    expect(shape(en).sort()).toEqual(shape(es).sort());
+  });
+
+  it('keeps the same {{placeholders}} in every translated line', () => {
+    const placeholders = (s: unknown) => (typeof s === 'string' ? (s.match(/{{\w+}}/g) ?? []).sort() : []);
+    const lookup = (obj: unknown, path: string) => path.split('.').reduce<any>((o, k) => o?.[k], obj);
+    for (const path of shape(es).filter((p) => !p.endsWith(']'))) {
+      expect(placeholders(lookup(en, path)), path).toEqual(placeholders(lookup(es, path)));
     }
   });
 });

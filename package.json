@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:en": "VITE_LANG=en vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "deploy": "sh scripts/deploy.sh"
+    "deploy": "sh scripts/deploy.sh es",
+    "deploy:en": "sh scripts/deploy.sh en"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.1.0",

@@ -69,8 +69,17 @@
     "round": "Ronda {{n}} de {{total}}",
     "howTo": "Cómo se juega",
     "technique": "El truco para recordar",
-    "good": ["¡Muy bien!", "¡Excelente!", "¡Bien hecho!", "¡Perfecto!"],
-    "soft": ["Casi. ¡Sigamos!", "No pasa nada, vamos con otra.", "Buen intento. ¡A la próxima!"],
+    "good": [
+      "¡Muy bien!",
+      "¡Excelente!",
+      "¡Bien hecho!",
+      "¡Perfecto!"
+    ],
+    "soft": [
+      "Casi. ¡Sigamos!",
+      "No pasa nada, vamos con otra.",
+      "Buen intento. ¡A la próxima!"
+    ],
     "resultsTitle": "Resultados",
     "resultsCorrect": "Acertaste {{count}} de {{total}} rondas",
     "levelUp": "¡Subiste al nivel {{level}}!",
@@ -157,7 +166,21 @@
       "attempts": "Intentos: {{count}}",
       "found": "Parejas: {{found}} de {{total}}",
       "cardHidden": "Carta tapada",
-      "cardShown": "Carta: {{name}}"
+      "cardShown": "Carta: {{name}}",
+      "pictures": {
+        "apple": "manzana",
+        "banana": "plátano",
+        "grapes": "uvas",
+        "strawberry": "fresa",
+        "orange": "naranja",
+        "dog": "perro",
+        "cat": "gato",
+        "bird": "pájaro",
+        "fish": "pez",
+        "sunflower": "girasol",
+        "tree": "árbol",
+        "house": "casa"
+      }
     },
     "secuencia": {
       "name": "Secuencia",
@@ -254,7 +277,55 @@
       "timeLeft": "Se oculta pronto",
       "unit_one": "{{count}} persona",
       "unit_other": "{{count}} personas",
-      "reveal": "Para recordar: {{people}}."
+      "reveal": "Para recordar: {{people}}.",
+      "looks": {
+        "olderWoman": "señora mayor",
+        "darkHairWoman": "mujer de pelo oscuro",
+        "girl": "niña",
+        "redHairWoman": "mujer pelirroja",
+        "curlyHairWoman": "mujer de pelo rizado",
+        "whiteHairWoman": "mujer de pelo blanco",
+        "blondWoman": "mujer rubia",
+        "doctor": "doctora",
+        "cookWoman": "cocinera",
+        "olderMan": "señor mayor",
+        "darkHairMan": "hombre de pelo oscuro",
+        "boy": "niño",
+        "beardedMan": "hombre con barba",
+        "redHairMan": "hombre pelirrojo",
+        "curlyHairMan": "hombre de pelo rizado",
+        "whiteHairMan": "hombre de pelo blanco",
+        "farmer": "agricultor",
+        "cookMan": "cocinero"
+      },
+      "women": [
+        "Ana",
+        "Rosa",
+        "Carmen",
+        "Lucía",
+        "Marta",
+        "Elena",
+        "Teresa",
+        "Julia",
+        "Sofía",
+        "Isabel",
+        "Clara",
+        "Inés"
+      ],
+      "men": [
+        "Luis",
+        "Carlos",
+        "José",
+        "Pedro",
+        "Miguel",
+        "Jorge",
+        "Andrés",
+        "Raúl",
+        "Diego",
+        "Tomás",
+        "Ernesto",
+        "Rafael"
+      ]
     }
   }
 }

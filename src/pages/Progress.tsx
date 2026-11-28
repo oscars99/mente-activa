@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Layout } from '../components/Layout';
+import { APP } from '../config';
 import { EXERCISES } from '../exercises/registry';
 import { dayKey, parseDay } from '../lib/dates';
 import { currentStreak, dailySeries, personalBest, trainedDays, weeklySummary, type ChartPoint } from '../lib/stats';
@@ -82,10 +83,10 @@ function Calendar({ trained, today }: { trained: Set<string>; today: string }) {
   const year = now.getFullYear();
   const month = now.getMonth();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const leading = (new Date(year, month, 1).getDay() + 6) % 7; // weeks start on Monday
+  const leading = (new Date(year, month, 1).getDay() - APP.weekStartsOn + 7) % 7;
   const monthName = now.toLocaleDateString(i18n.language, { month: 'long', year: 'numeric' });
-  // Monday → Sunday names, from a known Monday (2024-01-01).
-  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i));
+  // Day names in display order, counted from a known Sunday (2023-12-31).
+  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2023, 11, 31 + APP.weekStartsOn + i));
 
   return (
     <section className="card mt-6" aria-labelledby="cal-title">
@@ -132,7 +133,7 @@ function Calendar({ trained, today }: { trained: Set<string>; today: string }) {
 }
 
 function ExerciseCard({ id }: { id: ExerciseId }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data, today } = useAppState();
   const best = personalBest(data.results, id);
   const series = dailySeries(data.results, id, today);
@@ -157,7 +158,7 @@ function ExerciseCard({ id }: { id: ExerciseId }) {
               <CartesianGrid vertical={false} stroke={GRID} />
               <XAxis
                 dataKey="date"
-                tickFormatter={(d: string) => `${parseDay(d).getDate()}/${parseDay(d).getMonth() + 1}`}
+                tickFormatter={(d: string) => parseDay(d).toLocaleDateString(i18n.language, { day: 'numeric', month: 'numeric' })}
                 tick={{ fontSize: '0.75rem', fill: INK_MUTED }}
                 tickLine={false}
                 axisLine={{ stroke: GRID }}
@@ -178,7 +179,7 @@ function ExerciseCard({ id }: { id: ExerciseId }) {
                   if (!active || !point) return null;
                   return (
                     <div className="rounded-xl border-2 border-borde bg-white px-3 py-2 text-base shadow">
-                      <p className="font-bold">{parseDay(point.date).toLocaleDateString('es', { day: 'numeric', month: 'long' })}</p>
+                      <p className="font-bold">{parseDay(point.date).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })}</p>
                       <p>{unit(point.best)}</p>
                       <p className="text-tinta-suave">{t('progress.chartTooltipLevel', { level: point.level })}</p>
                     </div>

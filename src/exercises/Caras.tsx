@@ -7,35 +7,38 @@ import type { TrialProps } from '../lib/types';
 import { TimerBar } from './TimerBar';
 
 interface Face {
+  /** Key for the spoken description, `exercises.caras.looks.<id>`, used by screen readers and read-aloud. */
+  id: string;
   emoji: string;
-  /** Spoken description for screen readers. */
-  look: string;
   woman: boolean;
 }
 
 const FACES: Face[] = [
-  { emoji: '👵', look: 'señora mayor', woman: true },
-  { emoji: '👩', look: 'mujer de pelo oscuro', woman: true },
-  { emoji: '👧', look: 'niña', woman: true },
-  { emoji: '👩‍🦰', look: 'mujer pelirroja', woman: true },
-  { emoji: '👩‍🦱', look: 'mujer de pelo rizado', woman: true },
-  { emoji: '👩‍🦳', look: 'mujer de pelo blanco', woman: true },
-  { emoji: '👱‍♀️', look: 'mujer rubia', woman: true },
-  { emoji: '👩‍⚕️', look: 'doctora', woman: true },
-  { emoji: '👩‍🍳', look: 'cocinera', woman: true },
-  { emoji: '👴', look: 'señor mayor', woman: false },
-  { emoji: '👨', look: 'hombre de pelo oscuro', woman: false },
-  { emoji: '👦', look: 'niño', woman: false },
-  { emoji: '🧔', look: 'hombre con barba', woman: false },
-  { emoji: '👨‍🦰', look: 'hombre pelirrojo', woman: false },
-  { emoji: '👨‍🦱', look: 'hombre de pelo rizado', woman: false },
-  { emoji: '👨‍🦳', look: 'hombre de pelo blanco', woman: false },
-  { emoji: '👨‍🌾', look: 'agricultor', woman: false },
-  { emoji: '👨‍🍳', look: 'cocinero', woman: false },
+  { id: 'olderWoman', emoji: '👵', woman: true },
+  { id: 'darkHairWoman', emoji: '👩', woman: true },
+  { id: 'girl', emoji: '👧', woman: true },
+  { id: 'redHairWoman', emoji: '👩‍🦰', woman: true },
+  { id: 'curlyHairWoman', emoji: '👩‍🦱', woman: true },
+  { id: 'whiteHairWoman', emoji: '👩‍🦳', woman: true },
+  { id: 'blondWoman', emoji: '👱‍♀️', woman: true },
+  { id: 'doctor', emoji: '👩‍⚕️', woman: true },
+  { id: 'cookWoman', emoji: '👩‍🍳', woman: true },
+  { id: 'olderMan', emoji: '👴', woman: false },
+  { id: 'darkHairMan', emoji: '👨', woman: false },
+  { id: 'boy', emoji: '👦', woman: false },
+  { id: 'beardedMan', emoji: '🧔', woman: false },
+  { id: 'redHairMan', emoji: '👨‍🦰', woman: false },
+  { id: 'curlyHairMan', emoji: '👨‍🦱', woman: false },
+  { id: 'whiteHairMan', emoji: '👨‍🦳', woman: false },
+  { id: 'farmer', emoji: '👨‍🌾', woman: false },
+  { id: 'cookMan', emoji: '👨‍🍳', woman: false },
 ];
 
-const WOMEN = ['Ana', 'Rosa', 'Carmen', 'Lucía', 'Marta', 'Elena', 'Teresa', 'Julia', 'Sofía', 'Isabel', 'Clara', 'Inés'];
-const MEN = ['Luis', 'Carlos', 'José', 'Pedro', 'Miguel', 'Jorge', 'Andrés', 'Raúl', 'Diego', 'Tomás', 'Ernesto', 'Rafael'];
+/** First names to give the faces, from the locale file. Each list needs at least 12 names. */
+export interface NamePool {
+  women: string[];
+  men: string[];
+}
 
 const PEOPLE_BY_LEVEL = [2, 3, 4, 5, 6, 7, 8];
 export const CARAS_MAX_LEVEL = PEOPLE_BY_LEVEL.length;
@@ -55,9 +58,9 @@ interface Question {
 }
 
 /** Every face gets a different name. Wrong options match the person's gender, so they can't be ruled out at a glance. */
-export function dealPeople(count: number): { people: Person[]; questions: Question[] } {
-  const women = shuffle(WOMEN);
-  const men = shuffle(MEN);
+export function dealPeople(count: number, names: NamePool): { people: Person[]; questions: Question[] } {
+  const women = shuffle(names.women);
+  const men = shuffle(names.men);
   const people = shuffle(FACES)
     .slice(0, count)
     .map((face) => ({ ...face, name: (face.woman ? women : men).pop()! }));
@@ -75,7 +78,13 @@ export function dealPeople(count: number): { people: Person[]; questions: Questi
 export function Caras({ level, settings, onDone }: TrialProps) {
   const { t } = useTranslation();
   const count = PEOPLE_BY_LEVEL[Math.min(level, CARAS_MAX_LEVEL) - 1];
-  const [{ people, questions }] = useState(() => dealPeople(count));
+  const [{ people, questions }] = useState(() =>
+    dealPeople(count, {
+      women: t('exercises.caras.women', { returnObjects: true }) as string[],
+      men: t('exercises.caras.men', { returnObjects: true }) as string[],
+    }),
+  );
+  const look = (p: Person) => t(`exercises.caras.looks.${p.id}`);
   const [phase, setPhase] = useState<'study' | 'recall'>('study');
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
@@ -117,12 +126,12 @@ export function Caras({ level, settings, onDone }: TrialProps) {
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xl font-bold">{t('exercises.caras.study')}</p>
-          <SpeakButton text={people.map((p) => `${p.name}, ${p.look}`).join('. ')} />
+          <SpeakButton text={people.map((p) => `${p.name}, ${look(p)}`).join('. ')} />
         </div>
         <ul className="my-5 space-y-3">
           {people.map((p) => (
             <li key={p.name} className="flex items-center gap-4 rounded-2xl border-2 border-borde bg-white px-4 py-3 text-2xl font-bold">
-              <span role="img" aria-label={p.look} className="text-6xl">
+              <span role="img" aria-label={look(p)} className="text-6xl">
                 {p.emoji}
               </span>
               {p.name}
@@ -146,7 +155,7 @@ export function Caras({ level, settings, onDone }: TrialProps) {
         <p className="text-lg font-bold text-tinta-suave">{t('exercises.caras.progress', { n: index + 1, total: count })}</p>
       </div>
       <p className="my-6 text-center text-[6rem] leading-none">
-        <span role="img" aria-label={person.look}>
+        <span role="img" aria-label={look(person)}>
           {person.emoji}
         </span>
       </p>

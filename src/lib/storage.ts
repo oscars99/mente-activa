@@ -1,6 +1,7 @@
+import { APP } from '../config';
 import { EXERCISE_IDS, type AppData, type LevelState } from './types';
 
-const KEY = 'mente-activa:v1';
+const KEY = APP.storageKey;
 
 export function defaultData(): AppData {
   return {
@@ -60,7 +61,7 @@ export function saveData(data: AppData): void {
 }
 
 export function backupFileName(today: string) {
-  return `mente-activa-copia-${today}.json`;
+  return `${APP.backupPrefix}-${today}.json`;
 }
 
 export function downloadBackup(data: AppData, today: string): void {

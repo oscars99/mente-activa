@@ -1,23 +1,24 @@
+import { APP } from '../config';
+
 export function canSpeak(): boolean {
   return typeof window !== 'undefined' && 'speechSynthesis' in window;
 }
 
-/** Prefer a Latin American Spanish voice, then any Spanish voice. */
+/** Prefer the configured regional voices (e.g. Latin American Spanish), then any voice in the app's language. */
 function pickVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis.getVoices();
-  const preferred = ['es-MX', 'es-US', 'es-419', 'es-CO', 'es-AR'];
-  for (const lang of preferred) {
+  for (const lang of APP.voices) {
     const v = voices.find((voice) => voice.lang.replace('_', '-') === lang);
     if (v) return v;
   }
-  return voices.find((voice) => voice.lang.startsWith('es'));
+  return voices.find((voice) => voice.lang.startsWith(APP.speechLang.slice(0, 2)));
 }
 
 export function speak(text: string): void {
   if (!canSpeak()) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'es-MX';
+  u.lang = APP.speechLang;
   u.rate = 0.9;
   const voice = pickVoice();
   if (voice) u.voice = voice;

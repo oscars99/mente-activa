@@ -4,19 +4,20 @@ import { chimeSuccess, tone } from '../lib/sound';
 import { shuffle } from '../lib/random';
 import type { TrialProps } from '../lib/types';
 
+/** Card pictures; their spoken names come from `exercises.parejas.pictures.<id>` in the locale file. */
 const PICTURES = [
-  { emoji: '🍎', name: 'manzana' },
-  { emoji: '🍌', name: 'plátano' },
-  { emoji: '🍇', name: 'uvas' },
-  { emoji: '🍓', name: 'fresa' },
-  { emoji: '🍊', name: 'naranja' },
-  { emoji: '🐶', name: 'perro' },
-  { emoji: '🐱', name: 'gato' },
-  { emoji: '🐦', name: 'pájaro' },
-  { emoji: '🐟', name: 'pez' },
-  { emoji: '🌻', name: 'girasol' },
-  { emoji: '🌳', name: 'árbol' },
-  { emoji: '🏠', name: 'casa' },
+  { id: 'apple', emoji: '🍎' },
+  { id: 'banana', emoji: '🍌' },
+  { id: 'grapes', emoji: '🍇' },
+  { id: 'strawberry', emoji: '🍓' },
+  { id: 'orange', emoji: '🍊' },
+  { id: 'dog', emoji: '🐶' },
+  { id: 'cat', emoji: '🐱' },
+  { id: 'bird', emoji: '🐦' },
+  { id: 'fish', emoji: '🐟' },
+  { id: 'sunflower', emoji: '🌻' },
+  { id: 'tree', emoji: '🌳' },
+  { id: 'house', emoji: '🏠' },
 ];
 
 const PAIRS_BY_LEVEL = [3, 4, 5, 6, 8, 10, 12];
@@ -27,8 +28,8 @@ const FLIP_BACK_MS = 1400;
 
 interface Card {
   key: number;
+  id: string;
   emoji: string;
-  name: string;
   matched: boolean;
 }
 
@@ -93,7 +94,7 @@ export function Parejas({ level, settings, onDone }: TrialProps) {
               key={card.key}
               type="button"
               onClick={() => flip(i)}
-              aria-label={visible ? t('exercises.parejas.cardShown', { name: card.name }) : t('exercises.parejas.cardHidden')}
+              aria-label={visible ? t('exercises.parejas.cardShown', { name: t(`exercises.parejas.pictures.${card.id}`) }) : t('exercises.parejas.cardHidden')}
               className={`flex aspect-square items-center justify-center rounded-2xl border-4 text-[2.4rem] transition-colors ${
                 card.matched
                   ? 'border-exito bg-exito-claro'
